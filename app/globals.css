@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Semantic tokens. Components use bg-surface, text-fg, etc. and each section
+   picks its palette with data-theme. */
+:root,
+[data-theme="dark"] {
+  --surface: #12151c;
+  --raised: #1b1f29;
+  --fg: #f3f1ec;
+  --muted: #a9afbd;
+  --line: rgb(255 255 255 / 0.12);
+  --accent: #ff8a66;
+  --on-accent: #1a0d08;
+  --danger: #ff9d9d;
+  --ok: #7ee0ae;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --surface: #f6f5f1;
+  --raised: #ffffff;
+  --fg: #171a21;
+  --muted: #525866;
+  --line: rgb(23 26 33 / 0.12);
+  --accent: #b23c17;
+  --on-accent: #ffffff;
+  --danger: #a61b1b;
+  --ok: #146c43;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+[data-theme] {
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.topography {
+  background-color: var(--surface);
+  background-image: url("/topography.svg");
+  background-size: 640px 640px;
+}
+
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+/* Colour layer of the portrait, revealed around the cursor (--x/--y). */
+.spotlight {
+  opacity: 0;
+  transition: opacity 0.3s;
+  -webkit-mask-image: radial-gradient(circle 130px at var(--x, 50%) var(--y, 35%), black 40%, transparent 100%);
+  mask-image: radial-gradient(circle 130px at var(--x, 50%) var(--y, 35%), black 40%, transparent 100%);
+}
+.spotlight-host:hover .spotlight {
+  opacity: 1;
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.7rem 0.9rem;
+  color: var(--fg);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
