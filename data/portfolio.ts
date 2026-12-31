@@ -178,7 +178,7 @@ export const collage: CollagePhoto[] = [
 
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/aikszz", icon: "github" },
-  { label: "LinkedIn", href: "https://profile.indeed.com/", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jamaica-navarro/", icon: "linkedin" },
   { label: "Email", href: "jamaicanavarrodumangas@gmail.com", icon: "mail" },
   { label: "Facebook", href: "https://www.facebook.com/aicaaiks", icon: "website" },
   { label: "Instagram", href: "https://www.instagram.com/_aiksz_", icon: "website" },
