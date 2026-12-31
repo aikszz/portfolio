@@ -63,25 +63,12 @@ export const education: TimelineEntry[] = [
 export const experience: TimelineEntry[] = [
   {
     id: "exp-1",
-    title: "Job Title",
-    organization: "Company Name",
-    period: "2025 – Present",
-    description: "What you own, who it serves, and one result you are proud of.",
+    title: "Internship",
+    organization: "N/A",
+    period: "2026 – Present",
+    description: "N/A",
   },
-  {
-    id: "exp-2",
-    title: "Intern or Junior Role",
-    organization: "Organization Name",
-    period: "2024",
-    description: "The team you supported and what you shipped.",
-  },
-  {
-    id: "exp-3",
-    title: "Freelance or Volunteer",
-    organization: "Client or Community",
-    period: "2023",
-    description: "A short description of the problem and your contribution.",
-  },
+  
 ];
 
 const thumb = (n: number) => `/placeholders/thumb-${n}.svg`; // [THUMBNAIL_IMAGE]
